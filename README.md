@@ -79,7 +79,7 @@ Enter Arcada, an open-source floor planner app.
 
 Client built using React, Pixi.js, Zustand, with Mantine as the component library for the UI. The floor plan engine is custom built. 
 
-The component catalog and SVG assets are bundled with the client, so the app does not need a backend or database to run. An optional Express.js admin backend lives in [arcada-backend](https://github.com/mehanix/arcada-backend) and stores its data in a local JSON file.
+The component catalog and SVG assets are bundled with the client, so the app does not need a backend or database to run. An optional Express.js admin backend lives in [arcada-backend](https://github.com/mehanix/arcada-backend).
 
 [![view - (New!) Documentation](https://img.shields.io/badge/view-Documentation-blue?style=for-the-badge)](https://github.com/mehanix/arcada/blob/4ab6e5d267bd901d2c8b962a782df3f422358d86/docs/Docs%20-%20Bachelor's%20thesis.pdf "Go to project documentation")
 
