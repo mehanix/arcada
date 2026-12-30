@@ -1,5 +1,5 @@
 import { Graphics, InteractionEvent, Point, Sprite, Texture } from "pixi.js";
-import { endpoint } from "../../../api/api-client";
+import { assetUrl } from "../../../api/static-data";
 import { FurnitureData } from "../../../stores/FurnitureStore";
 import { useStore } from "../../../stores/EditorStore";
 import { DeleteFurnitureAction } from "../actions/DeleteFurnitureAction";
@@ -22,7 +22,7 @@ export class Furniture extends Sprite {
     public centerAngle: number;
     constructor(data: FurnitureData, id: number, attachedTo?: Graphics, attachedToLeft?: number, attachedToRight?: number, orientation = 0) {
 
-        let texture = Texture.from(`${endpoint}2d/${data.imagePath}`);
+        let texture = Texture.from(assetUrl(data.imagePath));
         super(texture);
         this.resourcePath = data.imagePath;
         this.id = id;

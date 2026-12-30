@@ -1,5 +1,5 @@
 import { Graphics, InteractionEvent } from "pixi.js";
-import { getDoor, getWindow } from "../../../../api/api-client";
+import { getDoor, getWindow } from "../../../../api/static-data";
 import { euclideanDistance } from "../../../../helpers/EuclideanDistance";
 import { Point } from "../../../../helpers/Point";
 import { getCorrespondingY } from "../../../../helpers/Slope";
@@ -163,18 +163,13 @@ export class Wall extends Graphics {
             addNode.execute();
         }
         if (state.activeTool == Tool.FurnitureAddWindow) {
-            getWindow().then(res => {
-                let action = new AddFurnitureAction(res[0], this, {x:localCoords.x, y:0}, this.leftNode.getId(), this.rightNode.getId());
-                action.execute();
-            })
-
+            let action = new AddFurnitureAction(getWindow()[0], this, {x:localCoords.x, y:0}, this.leftNode.getId(), this.rightNode.getId());
+            action.execute();
         }
 
         if (state.activeTool == Tool.FurnitureAddDoor) {
-            getDoor().then(res => {
-                let action = new AddFurnitureAction(res[0], this, {x:localCoords.x, y:0}, this.leftNode.getId(), this.rightNode.getId());
-                action.execute();
-            })
+            let action = new AddFurnitureAction(getDoor()[0], this, {x:localCoords.x, y:0}, this.leftNode.getId(), this.rightNode.getId());
+            action.execute();
         }
 
         if (state.activeTool == Tool.Edit && !this.dragging) {
