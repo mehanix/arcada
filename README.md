@@ -16,7 +16,6 @@ Enter Arcada, an open-source floor planner app.
 ![React](https://img.shields.io/badge/react-%2320232a.svg?logo=react&logoColor=%2361DAFB) 
 ![Pixi.JS](https://img.shields.io/badge/Pixi.JS-EF2D5E)
 ![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?logo=express&logoColor=%2361DAFB)
-![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?logo=mongodb&logoColor=white)
 [![Netlify Status](https://api.netlify.com/api/v1/badges/3de5b28f-5cc8-4fbf-a6d8-6b89a941ebf4/deploy-status)](https://app.netlify.com/projects/mellow-cobbler-3a9fb9/deploys)
 
 <img width="600" height="500" alt="image" src="https://github.com/user-attachments/assets/bb9949c1-8c95-4c5b-a805-a06c55689d3c" />
@@ -80,21 +79,14 @@ Enter Arcada, an open-source floor planner app.
 
 Client built using React, Pixi.js, Zustand, with Mantine as the component library for the UI. The floor plan engine is custom built. 
 
-Server-side powered by Express.js, using MongoDB with Mongoose as ODM. 
+The component catalog and SVG assets are bundled with the client, so the app does not need a backend or database to run. An optional Express.js admin backend lives in [arcada-backend](https://github.com/mehanix/arcada-backend).
 
-[![server - source code](https://img.shields.io/badge/server-source_code-blue?style=for-the-badge)](https://github.com/mehanix/arcada-backend)
 [![view - (New!) Documentation](https://img.shields.io/badge/view-Documentation-blue?style=for-the-badge)](https://github.com/mehanix/arcada/blob/4ab6e5d267bd901d2c8b962a782df3f422358d86/docs/Docs%20-%20Bachelor's%20thesis.pdf "Go to project documentation")
 
 ## Quick setup
 
-If you want to run the app for yourself the easiest way to to is to use the following [docker-compose setup](https://github.com/perguth/arcada-setup). Have fun!
-
-Alternatively:
-
-Clone this repo and the `arcada-backend` repo. Run the following:
+Clone this repo and run:
 ```
-npm i 
+npm i
 npm run start
 ```
-
-Launch the back-end using `node app.js`.

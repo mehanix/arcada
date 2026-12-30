@@ -1,5 +1,5 @@
 import create from "zustand";
-import { getCategoriesRequest, getCategoryInfo } from "../api/api-client";
+import { STATIC_CATEGORIES, STATIC_FURNITURE } from "../api/static-data";
 
 export interface Category {
     _id: string,
@@ -27,17 +27,14 @@ export interface FurnitureStore {
 export const useFurnitureStore = create<FurnitureStore>(set => ({
     categories: [],
     currentFurnitureData: [],
-    getCategories: async () => {
-        let res = await(await getCategoriesRequest()).json()
-            set(() => ({
-                categories: res
-            }));
-    },
-    getCurrentFurnitureData: async (categoryId:string) => {
-        let res = await(await getCategoryInfo(categoryId)).json()
+    getCategories: () => {
         set(() => ({
-            currentFurnitureData: res
-        }))
-
+            categories: STATIC_CATEGORIES.filter(category => category.visible)
+        }));
+    },
+    getCurrentFurnitureData: (categoryId:string) => {
+        set(() => ({
+            currentFurnitureData: STATIC_FURNITURE.filter(item => item.category === categoryId)
+        }));
     }
 }))
